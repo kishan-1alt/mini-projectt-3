@@ -1,0 +1,277 @@
+const mysql = require("mysql2");
+
+const db = mysql.createConnection({
+host: "localhost",
+user:"root",
+password:"Dragonoid796@",
+database:"community"
+});
+
+db.connect(err => {
+if (err) throw err;
+console.log("MySQL Connected...")
+});
+
+module.exports = db; 
+
+
+
+import { render, screen } from '@testing-library/react';
+import App from './App';
+
+test('renders learn react link', () => {
+  render(<App />);
+  const linkElement = screen.getByText(/learn react/i);
+  expect(linkElement).toBeInTheDocument();
+});
+
+
+
+
+
+
+
+
+const express = require("express");
+const bodyPAser = require("bodyParser");
+const db = rewuire ("./db");
+
+
+const servicesRoutes = require("./servicesRoutes");
+const appointmentRoute =  require ("./appointmentRoutes");
+
+
+const app= express();
+app.use(bodyParser.json());
+
+app.use("/services", serviceRoutes);
+app.use("/appointments", appointmentRoutes);
+
+
+app.listen(3000,  () => {
+console.log("Server running on port 3000");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const express = require("express");
+const router = express.Router();
+const db = require("../db");
+
+
+router.post("/",(req, res) => {
+const { user_id, service_id, appointment_date }= req.body;
+const sql = "INSERT INFO appointment (user_id, service_id, appointment_date) values (?, ?, ?) ";
+db.query(sql, [user_id, service_id, appointment_date], (err, result) => {
+if (err) throw err;
+res.json({ message: "Appointment booked", id: result.insertId })
+});
+});
+
+
+router.get("/",(req,res) => {
+const sql= `SELECT a.id, u.name  AS user, s.name AS service, a.appointment_date, a..status
+FROM appointments a
+JOIN user u ON a.user_id = u.id
+JOIN services s ON a.service_id = s.id`;
+db.query(sql, (err, results) => {
+if (err) throw err;
+res.json(results);
+});
+});
+
+
+router.put("/:id", (req, res) => {
+const {appointment_date, status } = req.body;
+const sql = "UPDATE appointments Ser appointment_date=?, status=? WHERE id=?"
+db.query(sql,[appointment_date, status, req.params.id], (err) =>{
+if (err) throw err;
+req.json ({ message: "appointment updated" });
+});
+});
+
+
+router.delete("/:id", (req, res) => {
+const sql = "DELETE FROM appointments WHERE id =?";
+db.query(sql, [req.params.id], (err) => {
+if (err) throw err;
+res.json({ message: "Appointment deleted"});
+});
+});
+
+module.exports = router;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const express = require("express");
+const router = express.Router();
+const db = require("../db");
+
+
+router.post("/", (req, res) => {
+const { name, description, price } = req.body;
+const sql = "INSERT INTO services (name,description,price) VALUES (?, ?, ?)";
+db.query(sql, [name, description, price], (err, result) => {
+if (err) throw err;
+res.json({message:"Service added", id: result.insertedId });
+});
+});
+
+
+router.get("/", (req, res) => {
+db.query("SELECT * FROM services", (err, results) => {
+if (err) throw err;
+res.json(result);
+});
+});
+
+
+router.put("/:id", (res, req) => {
+const { name, description, price } = req.body;
+const sql="UPDATE services SET name=?, description=?, price=? WHERE id=?";
+db.query(sql, [name, description, price, req.params.id], (err) => {
+if (err) throw err;
+res.json{{message:" service update" }};
+});
+});
+
+
+router.delete("/:id",  (req,res) => {
+const sql = "DELETE FROM services where id=?";
+db.query(sql, [req.params.id], (err) => {
+if (err) throw err;
+res.json{ message: "service deleted"};
+});
+});
+
+module.exports = router;
+
+
+
+
+
+const reportWebVitals = onPerfEntry => {
+  if (onPerfEntry && onPerfEntry instanceof Function) {
+    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
+      getCLS(onPerfEntry);
+      getFID(onPerfEntry);
+      getFCP(onPerfEntry);
+      getLCP(onPerfEntry);
+      getTTFB(onPerfEntry);
+    });
+  }
+};
+
+export default reportWebVitals;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
